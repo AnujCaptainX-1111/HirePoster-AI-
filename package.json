@@ -1,0 +1,29 @@
+{
+  "name": "hireposter-ai",
+  "version": "1.0.0",
+  "description": "Professional AI-Powered Recruitment Poster Generator Web Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "recruitment",
+    "poster-generator",
+    "ai",
+    "fabricjs",
+    "canva-clone",
+    "hiring",
+    "jobs"
+  ],
+  "author": "HirePoster AI Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
