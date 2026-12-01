@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HirePoster AI - Professional AI Recruitment Poster Studio</title>
+  <meta name="description" content="AI-Powered recruitment poster generator and design studio. Create professional hiring posters with AI backgrounds, auto-generated copy, Canva-like drag & drop editor, and 4K high-res export.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+
+  <!-- App Main Container -->
+  <div id="app-container">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- ========================================================
+         PERSISTENT SAAS APP SIDEBAR
+         ======================================================== -->
+    <aside class="app-sidebar" id="main-sidebar">
+      <!-- Brand Header -->
+      <div class="sidebar-brand">
+        <div class="brand-icon">✨</div>
+        <div class="brand-title">HirePoster <span>AI</span></div>
+        <button id="btn-mobile-sidebar-close" class="mobile-sidebar-close" aria-label="Close Menu">✕</button>
+      </div>
+
+      <!-- Main Navigation Menu -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <button class="nav-item-btn active" data-nav-page="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item-btn" data-nav-page="create-wizard">
+          <span class="nav-icon">➕</span>
+          <span>Create Poster</span>
+        </button>
+        <button class="nav-item-btn" data-nav-page="templates">
+          <span class="nav-icon">📁</span>
+          <span>Templates</span>
+        </button>
+        <button class="nav-item-btn" data-nav-page="editor">
+          <span class="nav-icon">🎨</span>
+          <span>Poster Studio</span>
+        </button>
+        <button class="nav-item-btn" data-nav-page="my-designs">
+          <span class="nav-icon">💾</span>
+          <span>My Designs</span>
+        </button>
+
+        <div class="nav-section-title" style="margin-top: 14px;">Preferences</div>
+        <button class="nav-item-btn" id="btn-shortcuts-help">
+          <span class="nav-icon">⌨️</span>
+          <span>Shortcuts</span>
+        </button>
+        <button class="nav-item-btn" data-nav-page="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer (Theme Toggle & AI Status) -->
+      <div class="sidebar-footer">
+        <!-- Theme Switcher Button -->
+        <button class="theme-switcher-btn" id="btn-toggle-theme" title="Switch Theme (Dark / Light)">
+          <span style="display: flex; align-items: center; gap: 8px;">
+            <span id="theme-toggle-icon">🌙</span>
+            <span id="theme-toggle-label">Dark Navy & Purple</span>
+          </span>
+          <span style="font-size: 11px; opacity: 0.6;">Toggle</span>
+        </button>
+
+        <!-- AI Engine Status Pill -->
+        <div class="ai-status-pill" id="sidebar-ai-status">
+          <div class="ai-status-dot" style="background: #f59e0b; box-shadow: 0 0 8px #f59e0b;"></div>
+          <div>
+            <div class="ai-status-text">AI Not Connected</div>
+            <div class="ai-status-sub">Test in Settings</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================================
+         MAIN CONTENT AREA (6 DISTINCT PAGES)
+         ======================================================== -->
+    <main id="app-main-content">
+
+      <!-- Mobile Top Navigation Bar -->
+      <div class="mobile-topbar">
+        <button id="btn-mobile-sidebar-toggle" class="btn-icon" aria-label="Open Navigation">☰</button>
+        <div class="mobile-brand-title">HirePoster <span>AI</span></div>
+        <button class="btn btn-primary btn-sm" onclick="App.navigateTo('create-wizard')">+ Create</button>
+      </div>
+
+      <!-- ========================================================
+           PAGE 1: DASHBOARD
+           ======================================================== -->
+      <div id="page-dashboard" class="app-page active">
+        <div class="page-container">
+          
+          <!-- Welcome Topbar -->
+          <div class="page-header-block">
+            <div>
+              <h1 class="page-title">Welcome to HirePoster AI</h1>
+              <p class="page-subtitle">
+                Create high-impact, professional recruitment posters powered by generative AI in seconds.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button class="btn btn-outline btn-sm" id="btn-load-tech-demo">
+                ⚡ Tech Demo
+              </button>
+              <button class="btn btn-outline btn-sm" id="btn-load-creative-demo">
+                🎨 Creative Demo
+              </button>
+              <button class="btn btn-primary" onclick="App.navigateTo('create-wizard')">
+                ✨ Create New Poster
+              </button>
+            </div>
+          </div>
+
+          <!-- Welcome Hero Banner -->
+          <div class="dash-welcome-card">
+            <div class="dash-welcome-content">
+              <div class="badge badge-primary" style="margin-bottom: 12px;">
+                🚀 AI-Powered Recruitment Studio
+              </div>
+              <h2 class="dash-welcome-title">
+                Attract Top Talent with <span>Stunning Posters</span>
+              </h2>
+              <p class="dash-welcome-desc">
+                Generate tailored job descriptions, realistic workplace backdrops, and customize every element in our clean Canva-like editor.
+              </p>
+              <div class="dash-welcome-actions">
+                <button class="btn btn-primary btn-lg" onclick="App.navigateTo('create-wizard')">
+                  ✨ Create New Poster Now
+                </button>
+                <button class="btn btn-secondary btn-lg" onclick="App.navigateTo('templates')">
+                  Browse Templates →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple">📊</div>
+              <div>
+                <div class="stat-number" id="stat-total-posters">0</div>
+                <div class="stat-label">Total Posters Created</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon cyan">📁</div>
+              <div>
+                <div class="stat-number" id="stat-total-templates">25+ Templates</div>
+                <div class="stat-label">Professional Designs</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon emerald">🤖</div>
+              <div>
+                <div class="stat-number" id="stat-ai-mode" style="color: #f59e0b;">AI Not Connected</div>
+                <div class="stat-label" id="stat-ai-label">OpenRouter AI</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon pink">🖨️</div>
+              <div>
+                <div class="stat-number" id="stat-export-res">4K Retina</div>
+                <div class="stat-label">High-Res PNG Export</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Section -->
+          <section class="quick-actions-section" style="margin-bottom: 40px;">
+            <div class="section-header" style="margin-bottom: 16px;">
+              <div>
+                <h2 class="section-title"><span>⚡</span> Quick Actions</h2>
+                <p class="section-subtitle">Jump right into your workflow with one click.</p>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+              <div class="quick-action-card" onclick="App.navigateTo('create-wizard')" style="--qa-color: var(--primary); --qa-glow: var(--primary-glow);">
+                <div class="qa-icon">✨</div>
+                <div class="qa-title">Create New Poster</div>
+                <div class="qa-desc">Fill in job details and generate a professional recruitment poster in minutes.</div>
+                <div class="qa-arrow">→</div>
+              </div>
+              <div class="quick-action-card" onclick="App.navigateTo('templates')" style="--qa-color: var(--accent-cyan); --qa-glow: var(--accent-cyan-glow);">
+                <div class="qa-icon">📁</div>
+                <div class="qa-title">Browse Templates</div>
+                <div class="qa-desc">Explore 20+ professionally designed layouts across all industries.</div>
+                <div class="qa-arrow">→</div>
+              </div>
+              <div class="quick-action-card" onclick="App.navigateTo('editor')" style="--qa-color: var(--secondary); --qa-glow: var(--secondary-glow);">
+                <div class="qa-icon">🎨</div>
+                <div class="qa-title">Open Poster Studio</div>
+                <div class="qa-desc">Jump directly into the Canva-like editor and start designing your poster.</div>
+                <div class="qa-arrow">→</div>
+              </div>
+              <div class="quick-action-card" onclick="App.navigateTo('my-designs')" style="--qa-color: var(--accent-emerald); --qa-glow: rgba(16, 185, 129, 0.35);">
+                <div class="qa-icon">💾</div>
+                <div class="qa-title">My Designs</div>
+                <div class="qa-desc">View, edit, and download all your previously saved recruitment posters.</div>
+                <div class="qa-arrow">→</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Popular Templates Showcase Section -->
+          <section style="margin-bottom: 40px;">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title"><span>🌟</span> Popular Templates</h2>
+                <p class="section-subtitle">Jump straight into our most popular hiring layouts.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="App.navigateTo('templates')">
+                View All Templates →
+              </button>
+            </div>
+            <div class="templates-grid" id="dashboard-popular-templates-grid">
+              <!-- Populated dynamically -->
+            </div>
+          </section>
+
+          <!-- Recent Designs Section -->
+          <section>
+            <div class="section-header">
+              <div>
+                <h2 class="section-title"><span>💾</span> Recent Designs</h2>
+                <p class="section-subtitle">Your recently modified recruitment posters.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="App.navigateTo('my-designs')">
+                View All My Designs →
+              </button>
+            </div>
+            <div class="designs-grid" id="recent-designs-grid">
+              <!-- Populated dynamically via storage.js -->
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           PAGE 2: CREATE NEW POSTER (STEP-BY-STEP WIZARD)
+           ======================================================== -->
+      <div id="page-create-wizard" class="app-page">
+        <div class="page-container wizard-wrapper">
+          
+          <!-- Wizard Header -->
+          <div class="page-header-block" style="text-align: center; justify-content: center; flex-direction: column; align-items: center;">
+            <h1 class="page-title">Create New Recruitment Poster</h1>
+            <p class="page-subtitle" style="text-align: center;">
+              Follow the simple 3-step wizard below to enter your hiring details. All information will automatically populate your poster!
+            </p>
+          </div>
+
+          <!-- Step Progress Track -->
+          <div class="wizard-progress-bar">
+            <div class="wizard-progress-track">
+              <div class="wizard-progress-fill" id="wizard-progress-fill" style="width: 0%;"></div>
+            </div>
+            
+            <!-- Step 1 Node -->
+            <div class="wizard-step-node active" data-step="1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Company Details</div>
+            </div>
+            <!-- Step 2 Node -->
+            <div class="wizard-step-node" data-step="2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Job Details</div>
+            </div>
+            <!-- Step 3 Node -->
+            <div class="wizard-step-node" data-step="3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Job Information</div>
+            </div>
+          </div>
+
+          <!-- Step Form Card Container -->
+          <div class="wizard-card">
+            
+            <!-- STEP 1: COMPANY DETAILS -->
+            <div class="wizard-step-pane active" id="wizard-step-1">
+              <div class="wizard-step-header">
+                <h3 class="wizard-step-title">Step 1: Company Details</h3>
+                <p class="wizard-step-desc">Enter your organization name, industry, and brand logo.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-company-name">
+                  Company Name <span class="req">*</span>
+                </label>
+                <input type="text" id="input-company-name" class="form-control" value="TechNova Corp" placeholder="e.g. Acme Technologies, HealthPlus, Global Finance" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-company-industry">Industry</label>
+                <select id="input-company-industry" class="form-control">
+                  <option value="Technology" selected>Technology & Software</option>
+                  <option value="Marketing">Marketing, Sales & Growth</option>
+                  <option value="Healthcare">Healthcare & Medicine</option>
+                  <option value="Finance">Finance, Banking & Investment</option>
+                  <option value="Corporate">Corporate & Professional Services</option>
+                  <option value="Design">Creative, Design & Media</option>
+                  <option value="Education">Education & Academic</option>
+                </select>
+              </div>
+
+              <!-- Company Logo Upload & Initials Preview -->
+              <div class="form-group" style="margin-top: 24px;">
+                <label class="form-label">Company Logo (Optional)</label>
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 12px; flex-wrap: wrap;">
+                  <div style="text-align: center;">
+                    <div class="generated-logo-badge" id="wizard-logo-preview-badge" style="width: 72px; height: 72px; font-size: 26px;">TN</div>
+                    <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">Initials Logo</div>
+                  </div>
+                  <div id="wizard-logo-thumb-wrap" class="hidden" style="text-align: center;">
+                    <img id="wizard-logo-thumb-img" src="" alt="Uploaded Logo" style="width: 72px; height: 72px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border-card); background: rgba(255,255,255,0.06); padding: 4px;" />
+                    <div style="font-size: 11px; color: var(--accent-emerald); margin-top: 4px;">Uploaded Logo <button type="button" id="btn-clear-logo" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:11px;margin-left:4px;">✕</button></div>
+                  </div>
+                  <div style="flex: 1; min-width: 220px;">
+                    <div class="file-dropzone" style="padding: 16px;">
+                      <input type="file" id="wizard-logo-upload" accept="image/*" />
+                      <div class="dz-icon" style="font-size: 22px;">🏷️</div>
+                      <div class="dz-title" style="font-size: 12.5px;">Click to upload official logo file</div>
+                      <div class="dz-sub">PNG, SVG with transparency recommended</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <div></div>
+                <button class="btn btn-primary" id="btn-wizard-step1-next">
+                  Next: Job Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: JOB DETAILS -->
+            <div class="wizard-step-pane" id="wizard-step-2">
+              <div class="wizard-step-header">
+                <h3 class="wizard-step-title">Step 2: Job Details</h3>
+                <p class="wizard-step-desc">Define the open role, location, salary, and job type.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="input-job-title">
+                    Job Title <span class="req">*</span>
+                  </label>
+                  <input type="text" id="input-job-title" class="form-control" value="Senior Software Engineer" placeholder="e.g. Lead Product Designer, ICU Nurse, Financial Analyst" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-job-category">Job Category</label>
+                  <select id="input-job-category" class="form-control">
+                    <option value="Engineering & Tech" selected>Engineering &amp; Tech</option>
+                    <option value="Marketing & Sales">Marketing &amp; Sales</option>
+                    <option value="Design & Creative">Design &amp; Creative</option>
+                    <option value="Finance & Banking">Finance &amp; Banking</option>
+                    <option value="Healthcare & Medical">Healthcare &amp; Medical</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Education & Training">Education &amp; Training</option>
+                    <option value="Hospitality & Retail">Hospitality &amp; Retail</option>
+                    <option value="Customer Support">Customer Support</option>
+                    <option value="Executive & Operations">Executive &amp; Operations</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="input-job-location">Location <span class="req">*</span></label>
+                  <input type="text" id="input-job-location" class="form-control" value="New York, NY" placeholder="e.g. San Francisco, CA, London, Global" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-work-mode">Work Mode</label>
+                  <select id="input-work-mode" class="form-control">
+                    <option value="Hybrid" selected>Hybrid</option>
+                    <option value="Remote">100% Remote</option>
+                    <option value="Onsite">On-site</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="input-job-type">Job Type</label>
+                  <select id="input-job-type" class="form-control">
+                    <option value="Full-Time" selected>Full-Time</option>
+                    <option value="Part-Time">Part-Time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Freelance">Freelance</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-vacancies">Number of Openings</label>
+                  <input type="text" id="input-vacancies" class="form-control" value="2 Openings" placeholder="e.g. 2 Openings, 1 Position" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-salary-range">Salary Range</label>
+                <input type="text" id="input-salary-range" class="form-control" value="$120,000 - $150,000 / year" placeholder="e.g. $100,000 - $140,000 / Competitive" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="input-experience">Experience Required</label>
+                  <input type="text" id="input-experience" class="form-control" value="3-5 Years Experience" placeholder="e.g. 2+ Years, Senior Level, Fresher" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-qualification">Qualification</label>
+                  <input type="text" id="input-qualification" class="form-control" value="Bachelor's Degree or Equivalent" placeholder="e.g. B.Tech / BS / Master's" />
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <button class="btn btn-secondary" id="btn-wizard-step2-prev">
+                  ← Previous
+                </button>
+                <button class="btn btn-primary" id="btn-wizard-step2-next">
+                  Next: Job Description & Contact →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: JOB DESCRIPTION & CONTACT -->
+            <div class="wizard-step-pane" id="wizard-step-3">
+              <div class="wizard-step-header">
+                <h3 class="wizard-step-title">Step 3: Job Description &amp; Contact</h3>
+                <p class="wizard-step-desc">Add required skills, job description, responsibilities, benefits and contact details.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-skills">
+                  Required Skills <span class="hint">(comma separated)</span>
+                </label>
+                <input type="text" id="input-skills" class="form-control" value="React, Node.js, TypeScript, AWS, Docker" placeholder="React, Node.js, TypeScript, AWS, Docker" />
+              </div>
+
+              <!-- AI Copy Generator Action -->
+              <div style="background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.25); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                <div>
+                  <div style="font-weight: 700; font-size: 13.5px;">✨ AI Job Description Generator <span style="font-size: 11px; font-weight: 500; color: #a78bfa;">(OpenRouter)</span></div>
+                  <div style="font-size: 12px; color: #94a3b8;">
+                    Generate an editable headline, job description, responsibilities, skills &amp; qualifications from your job details.
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-ai-generate-text">
+                  ✨ Generate with AI
+                </button>
+              </div>
+
+              <!-- AI Error & Retry Banner (Hidden by default) -->
+              <div id="ai-text-error-box" class="hidden" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                  <div style="font-size: 12.5px; font-weight: 700; color: #f87171;">⚠️ AI Generation Failed</div>
+                  <div id="ai-text-error-msg" style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">Could not connect to OpenRouter.</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-sm btn-outline" id="btn-ai-use-demo" style="font-size: 11.5px;">Use Demo Copy</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-ai-retry-text">🔄 Retry</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-headline">Recruitment Headline <span class="hint">(short banner title)</span></label>
+                <input type="text" id="input-headline" class="form-control" value="WE ARE HIRING!" placeholder="e.g. WE ARE HIRING!, JOIN OUR TEAM" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-description">Job Description</label>
+                <textarea id="input-description" class="form-control" rows="3" placeholder="Brief overview of the role, mission and what the candidate will do...">We are looking for an ambitious professional to join our fast-paced innovation team. You will drive core initiatives, collaborate with talented leaders, and shape industry-leading digital products.</textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-responsibilities">Key Responsibilities <span class="hint">(optional)</span></label>
+                <textarea id="input-responsibilities" class="form-control" rows="3" placeholder="e.g. Lead engineering teams, Architect scalable systems, Collaborate with cross-functional teams..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-benefits">Benefits &amp; Perks <span class="hint">(optional)</span></label>
+                <input type="text" id="input-benefits" class="form-control" value="" placeholder="e.g. Health Insurance, Stock Options, Remote Work, Flexible Hours" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="input-email">Contact / Application Email <span class="req">*</span></label>
+                  <input type="email" id="input-email" class="form-control" value="careers@technovacorp.com" placeholder="careers@yourcompany.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-phone">Contact Phone</label>
+                  <input type="text" id="input-phone" class="form-control" value="+1 (555) 234-5678" placeholder="+1 (555) 019-2834" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="input-website">Company Website / Careers URL <span class="hint">(optional)</span></label>
+                  <input type="url" id="input-website" class="form-control" value="https://careers.technovacorp.com" placeholder="https://yourcompany.com/careers" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="input-deadline">Application Deadline <span class="hint">(optional)</span></label>
+                  <input type="date" id="input-deadline" class="form-control" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-apply-instructions">Application Instructions <span class="hint">(optional)</span></label>
+                <input type="text" id="input-apply-instructions" class="form-control" value="Send your resume & portfolio to our hiring team or apply online." placeholder="e.g. Send CV with subject 'Senior Engineer', Include GitHub/Portfolio link" />
+              </div>
+
+              <div class="wizard-actions">
+                <button class="btn btn-secondary" id="btn-wizard-step3-prev">
+                  ← Previous
+                </button>
+                <button class="btn btn-primary btn-lg" id="btn-wizard-finish">
+                  Choose Template &amp; Generate Poster →
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           PAGE 3: CHOOSE TEMPLATE
+           ======================================================== -->
+      <div id="page-templates" class="app-page">
+        <div class="page-container">
+          
+          <div class="page-header-block">
+            <div>
+              <h1 class="page-title">Choose Poster Template</h1>
+              <p class="page-subtitle">
+                Select from our professionally designed recruitment layouts. Your job details will be inserted automatically.
+              </p>
+            </div>
+            <div>
+              <button class="btn btn-outline" onclick="App.navigateTo('create-wizard')">
+                ← Edit Job Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Row -->
+          <div class="template-search-row">
+            <div class="template-search-wrapper">
+              <span class="search-icon-inline">🔍</span>
+              <input
+                type="text"
+                id="template-search-input"
+                class="form-control template-search-field"
+                placeholder="Search templates... e.g. Dark, Tech, Healthcare, Gradient"
+                autocomplete="off"
+              />
+              <button class="search-clear-btn hidden" id="template-search-clear" title="Clear search">✕</button>
+            </div>
+            <div class="template-count-badge" id="template-count-label">Showing all 30 templates</div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="category-filter-bar">
+            <button class="filter-pill active" data-category="all">🎯 All Templates</button>
+            <button class="filter-pill" data-category="favorites">❤️ Favorites</button>
+            <button class="filter-pill" data-category="technology">💻 Technology &amp; IT</button>
+            <button class="filter-pill" data-category="corporate">🏢 Corporate &amp; Executive</button>
+            <button class="filter-pill" data-category="marketing">📢 Marketing &amp; Sales</button>
+            <button class="filter-pill" data-category="finance">💰 Finance &amp; Banking</button>
+            <button class="filter-pill" data-category="healthcare">🏥 Healthcare &amp; Medical</button>
+            <button class="filter-pill" data-category="services">🎓 HR, Education &amp; Support</button>
+          </div>
+
+          <!-- Large Templates Showcase Grid -->
+          <div class="templates-grid" id="catalog-templates-grid">
+            <!-- Populated dynamically via templates.js -->
+          </div>
+
+          <!-- Empty State (shown when search returns no results) -->
+          <div class="template-empty-state hidden" id="template-empty-state">
+            <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+            <div style="font-size: 18px; font-weight: 700; color: #f8fafc; margin-bottom: 8px;">No templates found</div>
+            <div style="font-size: 14px; color: #94a3b8;">Try a different search term or browse all categories.</div>
+            <button class="btn btn-outline" style="margin-top: 20px;" id="template-search-reset-btn">Show All Templates</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           PAGE 4: POSTER EDITOR (CANVA-LIKE 3-PANE STUDIO)
+           ======================================================== -->
+      <div id="page-editor" class="app-page editor-full-container" style="padding: 0;">
+        
+        <!-- Editor Top Navbar -->
+        <header class="editor-topbar">
+          <div class="topbar-left">
+            <button class="editor-back-btn" id="btn-editor-back-dash" title="Return to Dashboard">
+              ← Dashboard
+            </button>
+            <button class="editor-back-btn" id="btn-editor-back-templates" title="Choose another template">
+              📁 Templates
+            </button>
+            <input type="text" id="project-title-input" class="project-title-input" value="Senior Full Stack Engineer Hiring Poster" title="Click to rename poster" />
+          </div>
+
+          <div class="topbar-center">
+            <!-- Aspect Ratio Selector -->
+            <div class="canvas-size-selector" title="Select Poster Format">
+              <div class="size-pill active" data-ratio="portrait">Portrait 4:5</div>
+              <div class="size-pill" data-ratio="square">Square 1:1</div>
+              <div class="size-pill" data-ratio="story">Story 9:16</div>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div class="zoom-controls">
+              <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out (-)">−</button>
+              <span class="zoom-value" id="zoom-percentage">45%</span>
+              <button class="zoom-btn" id="btn-zoom-in" title="Zoom In (+)">+</button>
+              <button class="zoom-btn" id="btn-zoom-reset" title="Fit to Screen" style="border-left: 1px solid var(--border-card); font-size: 11px; width: 36px;">Fit</button>
+            </div>
+
+            <!-- History (Undo / Redo) -->
+            <div class="history-controls">
+              <button class="btn-icon" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↶</button>
+              <button class="btn-icon" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↷</button>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button class="btn btn-secondary btn-sm" id="btn-save-design" title="Save to My Designs">
+              💾 Save
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-live-preview" title="Fullscreen Live Preview">
+              👁️ Preview
+            </button>
+            <button class="btn btn-primary btn-sm" id="btn-download-png" title="Download High-Resolution PNG">
+              📥 Download PNG
+            </button>
+          </div>
+        </header>
+
+        <!-- Editor 3-Pane Body -->
+        <div class="editor-body-3pane">
+          
+          <!-- 1. LEFT TOOL STRIP & DRAWER -->
+          <div class="editor-tools-sidebar">
+            
+            <!-- Tool Strip Icons -->
+            <div class="tools-icon-strip">
+              <button class="tool-strip-btn active" data-tool-tab="templates" title="Switch Template">
+                <span class="tool-strip-icon">🎨</span>
+                <span class="tool-strip-label">Templates</span>
+              </button>
+              <button class="tool-strip-btn" data-tool-tab="text" title="Typography & Headings">
+                <span class="tool-strip-icon">🔤</span>
+                <span class="tool-strip-label">Text</span>
+              </button>
+              <button class="tool-strip-btn" data-tool-tab="elements" title="Badges & Shapes">
+                <span class="tool-strip-icon">🔷</span>
+                <span class="tool-strip-label">Elements</span>
+              </button>
+              <button class="tool-strip-btn" data-tool-tab="background" title="AI Background & Stock">
+                <span class="tool-strip-icon">🖼️</span>
+                <span class="tool-strip-label">Backdrop</span>
+              </button>
+              <button class="tool-strip-btn" data-tool-tab="uploads" title="Upload Custom Images">
+                <span class="tool-strip-icon">📁</span>
+                <span class="tool-strip-label">Uploads</span>
+              </button>
+            </div>
+
+            <!-- Tool Drawer Content -->
+            <div class="tools-drawer">
+              <div class="drawer-header">
+                <div class="drawer-title" id="drawer-title-text">Switch Templates</div>
+              </div>
+
+              <div class="drawer-body">
+                
+                <!-- TAB 1: TEMPLATES -->
+                <div class="drawer-pane active" id="drawer-pane-templates">
+                  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                    Switch layout instantly while keeping all entered job details:
+                  </p>
+                  <div id="drawer-templates-list">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- TAB 2: TEXT & TYPOGRAPHY -->
+                <div class="drawer-pane" id="drawer-pane-text">
+                  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                    Click to insert editable text layers onto your canvas:
+                  </p>
+                  <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button class="btn btn-secondary" id="btn-add-heading" style="justify-content: flex-start; font-size: 15px; font-weight: 800; padding: 14px;">
+                      + Add Main Heading
+                    </button>
+                    <button class="btn btn-secondary" id="btn-add-subheading" style="justify-content: flex-start; font-size: 13.5px; font-weight: 600; padding: 12px;">
+                      + Add Subheading
+                    </button>
+                    <button class="btn btn-secondary" id="btn-add-body" style="justify-content: flex-start; font-size: 13px; padding: 10px;">
+                      + Add Body Paragraph
+                    </button>
+                  </div>
+                </div>
+
+                <!-- TAB 3: ELEMENTS & BADGES -->
+                <div class="drawer-pane" id="drawer-pane-elements">
+                  <div style="margin-bottom: 20px;">
+                    <div style="font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px;">
+                      Hiring Badges
+                    </div>
+                    <div class="elements-grid">
+                      <div class="element-pill-btn" data-add-badge="hiring-pill">
+                        <span class="element-pill-icon">✨</span>
+                        <span class="element-pill-label">WE ARE HIRING</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-badge="hot-job">
+                        <span class="element-pill-icon">🔥</span>
+                        <span class="element-pill-label">HOT JOB</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-badge="urgent">
+                        <span class="element-pill-icon">⚡</span>
+                        <span class="element-pill-label">URGENT HIRING</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-badge="remote">
+                        <span class="element-pill-icon">🌐</span>
+                        <span class="element-pill-label">100% REMOTE</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-badge="apply-now">
+                        <span class="element-pill-icon">👉</span>
+                        <span class="element-pill-label">APPLY NOW</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-badge="salary-tag">
+                        <span class="element-pill-icon">💰</span>
+                        <span class="element-pill-label">TOP SALARY</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px;">
+                      Shapes & Cards
+                    </div>
+                    <div class="elements-grid">
+                      <div class="element-pill-btn" data-add-shape="card-box">
+                        <span class="element-pill-icon">▢</span>
+                        <span class="element-pill-label">Glass Card</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-shape="accent-pill">
+                        <span class="element-pill-icon">⬭</span>
+                        <span class="element-pill-label">Rounded Pill</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-shape="circle">
+                        <span class="element-pill-icon">◯</span>
+                        <span class="element-pill-label">Glow Circle</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-shape="divider-line">
+                        <span class="element-pill-icon">―</span>
+                        <span class="element-pill-label">Divider Line</span>
+                      </div>
+                      <div class="element-pill-btn" data-add-shape="star">
+                        <span class="element-pill-icon">★</span>
+                        <span class="element-pill-label">Star Badge</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 4: BACKGROUND & AI -->
+                <div class="drawer-pane" id="drawer-pane-background">
+                  
+                  <!-- AI Backdrop Button -->
+                  <div style="background: rgba(124, 58, 237, 0.12); border: 1px solid rgba(124, 58, 237, 0.35); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 18px;">
+                    <div style="font-weight: 800; color: var(--text-main); font-size: 13.5px; margin-bottom: 4px;">
+                      🤖 AI Background Studio
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+                      Synthesize a custom workspace photo tailored for your specific role.
+                    </p>
+                    <button class="btn btn-primary btn-sm" id="btn-open-ai-bg-modal" style="width: 100%;">
+                      ✨ Generate with AI
+                    </button>
+                  </div>
+
+                  <!-- Upload Custom Background -->
+                  <div style="margin-bottom: 18px;">
+                    <label class="form-label">Upload Custom Background</label>
+                    <div class="file-dropzone" style="padding: 18px 12px;">
+                      <input type="file" id="custom-bg-upload-input" accept="image/*" />
+                      <div class="dz-icon" style="font-size: 24px;">📷</div>
+                      <div class="dz-title" style="font-size: 12.5px;">Click to upload backdrop</div>
+                      <div class="dz-sub">PNG, JPG, WebP</div>
+                    </div>
+                  </div>
+
+                  <!-- Adjustments -->
+                  <div style="margin-bottom: 14px;">
+                    <label class="form-label" for="bg-opacity-slider">Backdrop Opacity</label>
+                    <input type="range" id="bg-opacity-slider" class="form-control" min="0.1" max="1" step="0.05" value="0.85" style="padding: 4px;" />
+                  </div>
+
+                  <div style="margin-bottom: 20px;">
+                    <label class="form-label" for="bg-overlay-slider">Dark Overlay Tint</label>
+                    <input type="range" id="bg-overlay-slider" class="form-control" min="0.2" max="0.9" step="0.05" value="0.65" style="padding: 4px;" />
+                  </div>
+
+                  <!-- Curated Stock Backdrops -->
+                  <div>
+                    <label class="form-label">Curated Professional Workspaces</label>
+                    <div class="stock-bg-grid" id="curated-stock-bg-grid">
+                      <!-- Populated via /api/curated-backgrounds -->
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- TAB 5: UPLOADS -->
+                <div class="drawer-pane" id="drawer-pane-uploads">
+                  <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                    Upload custom photos, employee pictures, badges or graphics to place on your poster:
+                  </p>
+                  <div class="file-dropzone">
+                    <input type="file" id="general-image-upload-input" accept="image/*" />
+                    <div class="dz-icon">📂</div>
+                    <div class="dz-title">Upload Image to Canvas</div>
+                    <div class="dz-sub">PNG, JPG, SVG, WebP</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 2. CENTER CANVAS WORKSPACE -->
+          <main class="editor-canvas-stage">
+            <div class="canvas-viewport">
+              <div class="canvas-shadow-wrapper">
+                <canvas id="poster-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Canvas Bottom Statusbar -->
+            <footer class="editor-statusbar">
+              <span id="statusbar-selection-info">Click any element to edit its properties</span>
+              <div>
+                <span id="statusbar-canvas-size">Canvas: 1080 × 1350 px</span>
+                <span style="margin-left: 16px; color: var(--primary-light); cursor: pointer;" onclick="App.openModal('modal-shortcuts')">⌨️ Shortcuts</span>
+              </div>
+            </footer>
+          </main>
+
+          <!-- 3. RIGHT PROPERTIES PANEL -->
+          <aside class="editor-properties-panel">
+            <div class="prop-panel-header">
+              <div class="prop-panel-title">Properties</div>
+            </div>
+
+            <div class="prop-panel-body">
+              
+              <!-- STATE A: OBJECT SELECTED -->
+              <div id="prop-panel-selected" class="hidden">
+                
+                <!-- Typography Section (Shown when text is selected) -->
+                <div class="prop-section" id="prop-text-group">
+                  <div class="prop-section-title">Typography</div>
+                  
+                  <div class="form-group" style="margin-bottom: 12px;">
+                    <label class="form-label" for="prop-font-family">Font Family</label>
+                    <select id="prop-font-family" class="form-control" style="padding: 8px 12px; font-size: 13px;">
+                      <option value="Montserrat" selected>Montserrat</option>
+                      <option value="Outfit">Outfit</option>
+                      <option value="Inter">Inter</option>
+                      <option value="Poppins">Poppins</option>
+                      <option value="Space Grotesk">Space Grotesk</option>
+                      <option value="Bebas Neue">Bebas Neue</option>
+                      <option value="Playfair Display">Playfair Display</option>
+                    </select>
+                  </div>
+
+                  <div class="form-row" style="margin-bottom: 12px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label" for="prop-font-size">Size</label>
+                      <input type="number" id="prop-font-size" class="form-control" value="48" min="10" max="180" style="padding: 8px 10px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label">Color</label>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <input type="color" id="prop-text-color" value="#ffffff" style="width: 36px; height: 36px; border: 1px solid var(--border-card); border-radius: 6px; cursor: pointer; padding: 0; background: transparent;" />
+                        <div id="prop-color-swatch" style="width: 24px; height: 24px; border-radius: 4px; background: #ffffff; border: 1px solid var(--border-subtle);"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Text Style Toggles -->
+                  <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+                    <button class="btn-icon btn-sm" id="prop-btn-bold" title="Bold"><strong>B</strong></button>
+                    <button class="btn-icon btn-sm" id="prop-btn-italic" title="Italic"><em>I</em></button>
+                    <button class="btn-icon btn-sm" id="prop-btn-underline" title="Underline"><u>U</u></button>
+                    <div style="width: 1px; height: 26px; background: var(--border-subtle); margin: 0 4px;"></div>
+                    <button class="btn-icon btn-sm" id="prop-align-left" title="Align Left">⇤</button>
+                    <button class="btn-icon btn-sm" id="prop-align-center" title="Align Center">⇋</button>
+                    <button class="btn-icon btn-sm" id="prop-align-right" title="Align Right">⇥</button>
+                  </div>
+                </div>
+
+                <!-- Appearance Section -->
+                <div class="prop-section">
+                  <div class="prop-section-title">Appearance</div>
+                  <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" for="prop-opacity-slider">Opacity</label>
+                    <input type="range" id="prop-opacity-slider" class="form-control" min="0.05" max="1" step="0.05" value="1" style="padding: 4px;" />
+                  </div>
+                </div>
+
+                <!-- Layer Ordering Section -->
+                <div class="prop-section">
+                  <div class="prop-section-title">Layer Order</div>
+                  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+                    <button class="btn btn-secondary btn-sm" id="prop-bring-forward">↑ Forward</button>
+                    <button class="btn btn-secondary btn-sm" id="prop-send-backward">↓ Backward</button>
+                    <button class="btn btn-secondary btn-sm" id="prop-bring-front">⤒ To Front</button>
+                    <button class="btn btn-secondary btn-sm" id="prop-send-back">⤓ To Back</button>
+                  </div>
+                </div>
+
+                <!-- Actions Section -->
+                <div class="prop-section">
+                  <div class="prop-section-title">Actions</div>
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="btn btn-secondary btn-sm" id="prop-duplicate" style="width: 100%;">
+                      📋 Duplicate Object (Ctrl+D)
+                    </button>
+                    <button class="btn btn-danger btn-sm" id="prop-delete" style="width: 100%;">
+                      🗑️ Delete Object (Del)
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- STATE B: NO OBJECT SELECTED (CANVAS SETTINGS) -->
+              <div id="prop-panel-canvas">
+                <div class="prop-section">
+                  <div class="prop-section-title">Canvas Settings</div>
+                  <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                    No element selected. Select any text or badge on the poster to edit its properties.
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="prop-canvas-bg-color">Canvas Solid Background</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                      <input type="color" id="prop-canvas-bg-color" value="#0f172a" style="width: 44px; height: 38px; border: 1px solid var(--border-card); border-radius: 8px; cursor: pointer; background: transparent; padding: 0;" />
+                      <span style="font-size: 12px; color: var(--text-dim);">Pick base color</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="prop-section">
+                  <div class="prop-section-title">Quick Actions</div>
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button class="btn btn-outline btn-sm" onclick="App.switchEditorToolTab('text')">
+                      + Add New Text
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="App.switchEditorToolTab('elements')">
+                      + Add Hiring Badge
+                    </button>
+                    <button class="btn btn-outline btn-sm" onclick="App.switchEditorToolTab('background')">
+                      + Change Background
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           PAGE 5: MY DESIGNS
+           ======================================================== -->
+      <div id="page-my-designs" class="app-page">
+        <div class="page-container">
+          
+          <div class="page-header-block">
+            <div>
+              <h1 class="page-title">My Saved Posters</h1>
+              <p class="page-subtitle">
+                Access, edit, duplicate, and download your recruitment posters.
+              </p>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="App.navigateTo('create-wizard')">
+                ✨ Create New Poster
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Input Bar -->
+          <div style="margin-bottom: 28px; max-width: 400px;">
+            <input type="text" id="my-designs-search-input" class="form-control" placeholder="🔍 Search posters by title or company..." />
+          </div>
+
+          <!-- Full My Designs Grid -->
+          <div class="designs-grid" id="my-designs-full-grid">
+            <!-- Populated dynamically via storage.js -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================
+           PAGE 6: SETTINGS
+           ======================================================== -->
+      <div id="page-settings" class="app-page">
+        <div class="page-container">
+
+          <div class="page-header-block">
+            <div>
+              <h1 class="page-title">⚙️ Settings</h1>
+              <p class="page-subtitle">Configure your theme, AI provider, and application preferences.</p>
+            </div>
+          </div>
+
+          <!-- SECTION 1: Appearance -->
+          <div class="settings-section">
+            <div class="settings-section-title">🎨 Appearance</div>
+            <div class="settings-card">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Theme</div>
+                  <div class="settings-row-desc">Switch between Dark Navy &amp; Purple and Corporate White &amp; Blue.</div>
+                </div>
+                <button class="btn btn-outline" id="settings-theme-toggle-btn" onclick="App.toggleTheme()">
+                  <span id="settings-theme-icon">🌙</span>
+                  <span id="settings-theme-label">Dark Navy &amp; Purple</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: AI Provider & Connection Test -->
+          <div class="settings-section">
+            <div class="settings-section-title">🤖 OpenRouter Text AI &amp; Image Generation</div>
+            <div class="settings-card">
+              <!-- OpenRouter Connection Status & Test Button -->
+              <div class="settings-row" style="padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; gap: 12px;">
+                <div class="settings-row-info">
+                  <div class="settings-row-label" style="display: flex; align-items: center; gap: 10px;">
+                    <span>OpenRouter AI Status</span>
+                    <span id="settings-ai-status-badge" class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">AI Not Connected</span>
+                  </div>
+                  <div class="settings-row-desc">
+                    Uses <code>OPENROUTER_API_KEY</code> on the server with <code>openrouter/free</code> to generate job descriptions. Click Test AI Connection to verify.
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-test-ai-connection">
+                  🔌 Test AI Connection
+                </button>
+              </div>
+
+              <div id="settings-ai-test-result" class="hidden" style="border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px;"></div>
+
+              <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6;">
+                HirePoster AI supports <strong>OpenRouter (<code>openrouter/free</code>)</strong> for free recruitment copy generation, plus <strong>OpenAI DALL·E 3</strong>, <strong>HuggingFace FLUX</strong>, and <strong>Stability AI</strong> for background images. API keys are stored securely in the backend <code>.env</code> file — never in the browser.
+              </p>
+              <div class="settings-provider-grid">
+                <div class="provider-card">
+                  <div class="provider-name">OpenRouter (Free LLM)</div>
+                  <div class="provider-desc">Free text generation via <code>openrouter/free</code>. Requires <code>OPENROUTER_API_KEY</code> in <code>.env</code></div>
+                  <div class="provider-link"><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">Get Free API Key →</a></div>
+                </div>
+                <div class="provider-card">
+                  <div class="provider-name">OpenAI DALL·E 3</div>
+                  <div class="provider-desc">Best quality. Requires <code>OPENAI_API_KEY</code> in <code>.env</code></div>
+                  <div class="provider-link"><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Get API Key →</a></div>
+                </div>
+                <div class="provider-card">
+                  <div class="provider-name">HuggingFace FLUX</div>
+                  <div class="provider-desc">Free tier available. Requires <code>HUGGINGFACE_TOKEN</code> in <code>.env</code></div>
+                  <div class="provider-link"><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Get API Key →</a></div>
+                </div>
+                <div class="provider-card">
+                  <div class="provider-name">Stability AI</div>
+                  <div class="provider-desc">High quality. Requires <code>STABILITY_API_KEY</code> in <code>.env</code></div>
+                  <div class="provider-link"><a href="https://platform.stability.ai/account/keys" target="_blank" rel="noopener">Get API Key →</a></div>
+                </div>
+              </div>
+
+              <div style="margin-top: 20px; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: 12px; padding: 16px;">
+                <div style="font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 10px;">📄 .env Configuration</div>
+                <pre style="font-size: 12px; color: var(--accent-cyan); line-height: 1.8; overflow-x: auto; white-space: pre-wrap;"># Free AI Text Generation (OpenRouter)
+OPENROUTER_API_KEY=sk-or-v1-your-openrouter-key-here
+
+# Optional AI Image Generation
+AI_IMAGE_PROVIDER=openai
+OPENAI_API_KEY=sk-your-openai-key-here
+
+# Or use HuggingFace (free tier):
+# AI_IMAGE_PROVIDER=huggingface
+# HUGGINGFACE_TOKEN=hf_your-key-here</pre>
+              </div>
+
+              <div style="margin-top: 14px;">
+                <button class="btn btn-primary" onclick="App.openModal('modal-api-setup')">
+                  ⚙️ Open Full Setup Guide
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: Canvas & Export -->
+          <div class="settings-section">
+            <div class="settings-section-title">🖼️ Canvas &amp; Export</div>
+            <div class="settings-card">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Default Canvas Size</div>
+                  <div class="settings-row-desc">Posters default to 1080 × 1350 px (Portrait 4:5), with 1-click Square (1:1) and Story (9:16) formats.</div>
+                </div>
+                <span class="badge badge-cyan">1080 × 1350 px</span>
+              </div>
+              <div class="settings-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">PNG Export Quality</div>
+                  <div class="settings-row-desc">Downloads use Fabric.js canvas.toDataURL at maximum quality (multiplier 2×).</div>
+                </div>
+                <span class="badge badge-emerald">High-Res 2×</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 4: About -->
+          <div class="settings-section">
+            <div class="settings-section-title">ℹ️ About HirePoster AI</div>
+            <div class="settings-card">
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Version</div>
+                  <div class="settings-row-desc">HirePoster AI — Professional AI Recruitment Poster Studio</div>
+                </div>
+                <span class="badge badge-primary">v2.0</span>
+              </div>
+              <div class="settings-row" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+                <div class="settings-row-info">
+                  <div class="settings-row-label">Tech Stack</div>
+                  <div class="settings-row-desc">HTML5 · CSS3 · Vanilla JS · Node.js · Express · Fabric.js · OpenAI / HuggingFace / Stability AI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========================================================
+       MODAL 1: AI BACKGROUND GENERATOR
+       ======================================================== -->
+  <div class="modal-overlay" id="modal-ai-bg">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🤖</span> AI Background Generator
+        </div>
+        <button class="modal-close" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+          Generate a photo-realistic, professional workspace backdrop for your recruitment poster based on role and industry.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="ai-bg-role-input">Job Role / Subject</label>
+          <input type="text" id="ai-bg-role-input" class="form-control" value="Senior Software Engineer" placeholder="e.g. Data Scientist, Graphic Designer" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ai-bg-industry-select">Industry</label>
+            <select id="ai-bg-industry-select" class="form-control">
+              <option value="Technology & Software" selected>Technology & Software</option>
+              <option value="Data & Artificial Intelligence">Data & Artificial Intelligence</option>
+              <option value="Design & Creative Agency">Design & Creative Agency</option>
+              <option value="Marketing & Brand Strategy">Marketing & Brand Strategy</option>
+              <option value="Corporate & Executive Finance">Corporate & Executive Finance</option>
+              <option value="Healthcare & BioTech">Healthcare & BioTech</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ai-bg-style-select">Visual Style</label>
+            <select id="ai-bg-style-select" class="form-control">
+              <option value="modern" selected>Modern Glass Office</option>
+              <option value="cyber">Cyber Tech & Glowing Network</option>
+              <option value="studio">Creative Minimal Studio</option>
+              <option value="executive">High-Rise Skyline View</option>
+              <option value="loft">Vibrant Startup Loft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ai-bg-prompt-input">
+            Custom Prompt Override <span class="hint">(optional)</span>
+          </label>
+          <textarea id="ai-bg-prompt-input" class="form-control" rows="2" placeholder="Leave blank for automatic role-tailored prompt, or enter custom details..."></textarea>
+        </div>
+
+        <div id="ai-bg-status-box" class="hidden" style="background: rgba(124, 58, 237, 0.1); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 10px; padding: 14px; margin-top: 14px; text-align: center;">
+          <!-- Populated while generating -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" id="btn-run-ai-bg-generate">
+          ✨ Generate AI Background
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: FULLSCREEN LIVE PREVIEW
+       ======================================================== -->
+  <div class="modal-overlay" id="modal-live-preview">
+    <div class="modal-container modal-lg">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>👁️</span> Recruitment Poster Live Preview
+        </div>
+        <button class="modal-close" data-close-modal>×</button>
+      </div>
+      <div class="modal-body" style="display: flex; align-items: center; justify-content: center; background: #060912; min-height: 480px; padding: 24px;">
+        <img id="modal-preview-image" src="" alt="Poster Preview" style="max-height: 70vh; max-width: 100%; object-fit: contain; box-shadow: 0 20px 50px rgba(0,0,0,0.8); border-radius: 6px;" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Close</button>
+        <button class="btn btn-outline" id="btn-modal-preview-download" onclick="App.downloadPreviewModalImage();">
+          📥 Download PNG
+        </button>
+        <button class="btn btn-primary" id="btn-modal-preview-use" onclick="App.applyPreviewedTemplate();">
+          ✨ Use This Template &amp; Edit in Studio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: API KEY & PROVIDER SETUP GUIDE
+       ======================================================== -->
+  <div class="modal-overlay" id="modal-api-setup">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>⚙️</span> AI Provider & API Key Setup
+        </div>
+        <button class="modal-close" data-close-modal>×</button>
+      </div>
+      <div class="modal-body" id="setup-modal-content">
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Configurable AI Integration</h3>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+            HirePoster AI connects to backend AI generation endpoints securely without exposing any credentials in frontend client code.
+          </p>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+          <div style="font-weight: 700; color: var(--accent-cyan); font-size: 13.5px; margin-bottom: 6px;">
+            1. Zero Setup: Curated Backdrops & Custom Uploads
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+            No API key needed! You can upload your own workplace photos or pick from 8+ curated high-resolution professional workspaces in the Backdrop drawer.
+          </p>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 12px; padding: 16px;">
+          <div style="font-weight: 700; color: var(--primary-light); font-size: 13.5px; margin-bottom: 6px;">
+            2. Configure AI Image APIs (OpenAI or Hugging Face)
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4;">
+            To use AI image generation, open your <code>.env</code> file in VS Code and set your chosen key:
+          </p>
+          <pre style="background: var(--bg-surface); padding: 10px; border-radius: 6px; font-size: 12px; color: var(--primary-light); margin: 8px 0; overflow-x: auto;"># For OpenAI DALL-E 3 & GPT-4o-mini
+AI_IMAGE_PROVIDER=openai
+OPENAI_API_KEY=sk-...
+
+# Or for Hugging Face FLUX.1 (Free token from huggingface.co)
+AI_IMAGE_PROVIDER=huggingface
+HUGGINGFACE_TOKEN=hf_...</pre>
+          <p style="font-size: 12px; color: var(--text-dim);">
+            Save the file and restart the server with <code>npm start</code>.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close-modal>Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 4: KEYBOARD SHORTCUTS HELPER
+       ======================================================== -->
+  <div class="modal-overlay" id="modal-shortcuts">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>⌨️</span> Keyboard Shortcuts
+        </div>
+        <button class="modal-close" data-close-modal>×</button>
+      </div>
+      <div class="modal-body">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+          <tr style="border-bottom: 1px solid var(--border-subtle);">
+            <td style="padding: 10px 0; color: var(--text-muted);">Undo</td>
+            <td style="padding: 10px 0; text-align: right;"><kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Ctrl + Z</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-subtle);">
+            <td style="padding: 10px 0; color: var(--text-muted);">Redo</td>
+            <td style="padding: 10px 0; text-align: right;"><kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Ctrl + Y</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-subtle);">
+            <td style="padding: 10px 0; color: var(--text-muted);">Duplicate Object</td>
+            <td style="padding: 10px 0; text-align: right;"><kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Ctrl + D</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-subtle);">
+            <td style="padding: 10px 0; color: var(--text-muted);">Delete Selected Object</td>
+            <td style="padding: 10px 0; text-align: right;"><kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Delete</kbd> / <kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Backspace</kbd></td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-subtle);">
+            <td style="padding: 10px 0; color: var(--text-muted);">Nudge Object Position</td>
+            <td style="padding: 10px 0; text-align: right;"><kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Arrow Keys</kbd></td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 0; color: var(--text-muted);">Fast Nudge (10px)</td>
+            <td style="padding: 10px 0; text-align: right;"><kbd style="background: var(--bg-surface); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-card);">Shift + Arrow Keys</kbd></td>
+          </tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="vendor/fabric.min.js"></script>
+  <script src="js/canvas-editor.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/elements.js"></script>
+  <script src="js/form-sync.js"></script>
+  <script src="js/ai-client.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
