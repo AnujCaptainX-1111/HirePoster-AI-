@@ -1,0 +1,514 @@
+/* ========================================================
+   HIREPOSTER AI - POSTER STUDIO / EDITOR STYLESHEET
+   Professional 3-Pane Canva-like Studio:
+   Left: Tool Drawer | Center: Large Canvas | Right: Properties Panel
+   ======================================================== */
+
+.editor-full-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-darker);
+}
+
+/* --- Editor Top Toolbar --- */
+.editor-topbar {
+  height: var(--header-height);
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  z-index: 50;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.editor-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+}
+
+.editor-back-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+  border-color: var(--border-focus);
+}
+
+.project-title-input {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  min-width: 220px;
+  max-width: 340px;
+  transition: all var(--trans-fast);
+}
+
+.project-title-input:hover {
+  background: var(--bg-card);
+  border-color: var(--border-card);
+}
+
+.project-title-input:focus {
+  background: var(--bg-card);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Aspect ratio pills */
+.canvas-size-selector {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 3px 5px;
+  gap: 4px;
+}
+
+.size-pill {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--trans-fast);
+  user-select: none;
+}
+
+.size-pill:hover {
+  color: var(--text-main);
+}
+
+.size-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Zoom controls */
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.zoom-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all var(--trans-fast);
+}
+
+.zoom-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+}
+
+.zoom-value {
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 48px;
+  text-align: center;
+  user-select: none;
+}
+
+/* History buttons */
+.history-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Editor Main 3-Pane Body --- */
+.editor-body-3pane {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - var(--header-height));
+  overflow: hidden;
+  position: relative;
+}
+
+/* 1. LEFT TOOL STRIP & DRAWER */
+.editor-tools-sidebar {
+  display: flex;
+  height: 100%;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.tools-icon-strip {
+  width: 72px;
+  height: 100%;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tool-strip-btn {
+  width: 58px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--trans-fast);
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.tool-strip-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-card-hover);
+}
+
+.tool-strip-btn.active {
+  color: var(--primary-light);
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+[data-theme="light"] .tool-strip-btn.active {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+.tool-strip-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.tool-strip-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* Tools Drawer Panel */
+.tools-drawer {
+  width: 320px;
+  height: 100%;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width var(--trans-smooth);
+}
+
+.drawer-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-pane {
+  display: none;
+}
+.drawer-pane.active {
+  display: block;
+}
+
+/* 2. CENTER CANVAS WORKSPACE */
+.editor-canvas-stage {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: var(--stage-bg);
+}
+
+.canvas-viewport {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  user-select: none;
+}
+
+.canvas-shadow-wrapper {
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--primary-glow);
+  border-radius: 6px;
+  background: #070c1d;
+  display: inline-block;
+  transition: transform 0.15s ease-out;
+  transform-origin: center center;
+}
+
+/* Bottom Canvas Status Bar */
+.editor-statusbar {
+  height: 32px;
+  background: var(--sidebar-bg);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* 3. RIGHT PROPERTIES PANEL */
+.editor-properties-panel {
+  width: 290px;
+  height: 100%;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.prop-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prop-panel-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.prop-panel-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.prop-section {
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 18px;
+}
+
+.prop-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.prop-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+/* Quick Add Elements Grids */
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.element-pill-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: all var(--trans-fast);
+  text-align: center;
+}
+
+.element-pill-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.element-pill-icon {
+  font-size: 20px;
+  color: var(--primary-light);
+}
+
+.element-pill-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Stock Backgrounds Grid */
+.stock-bg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.stock-bg-card {
+  height: 95px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--border-card);
+  transition: all var(--trans-fast);
+}
+
+.stock-bg-card:hover {
+  border-color: var(--primary-light);
+  transform: scale(1.03);
+}
+
+.stock-bg-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stock-bg-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 4px 6px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Editor Tablet/Mobile Layout */
+@media (max-width: 1100px) {
+  .editor-topbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .topbar-center, .topbar-right {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .editor-body-3pane {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .editor-tools-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 290px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .editor-canvas-stage {
+    min-height: 460px;
+  }
+
+  .editor-properties-panel {
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
